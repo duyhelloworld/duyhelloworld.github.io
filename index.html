@@ -1149,10 +1149,35 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding: clamp(40px, 7vw, 80px) 24px;
+        padding: clamp(32px, 5vw, 56px) 24px;
+      }
+      .motto {
+        margin: 0;
+        max-width: 24ch;
+        font-size: clamp(22px, 3.6vw, 36px);
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      .motto::before { content: "“"; color: var(--violet); }
+      .motto::after { content: "”"; color: var(--cyan); }
+      .contact .note {
+        margin: 22px 0 10px;
+        font-size: 14px;
+        color: var(--ink-2);
       }
       .contact .mail {
-        font-size: clamp(20px, 4.4vw, 44px);
+        margin: 0;
+        padding: 8px 14px;
+        border: 1px solid var(--line-2);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        font: 500 13px var(--mono);
+        color: var(--ink);
+      }
+      .contact .mail:hover {
+        border-color: var(--cyan);
       }
       .contact .small-links {
         margin-top: 18px;
@@ -1518,6 +1543,8 @@
 
       <div class="wrap">
         <div class="contact" id="contact" data-reveal>
+          <p class="motto" data-vi="Mọi thứ đều xứng đáng được trải nghiệm một lần.">Everything deserves to be tried once.</p>
+          <p class="note" data-vi="Gặp lỗi trong app, muốn góp ý hay đề xuất tính năng? Gửi mình qua mail.">Found a bug in an app, have feedback or a feature idea? Send me an email.</p>
           <a class="mail" href="mailto:phamducduy2915@gmail.com"
             >phamducduy2915@gmail.com</a
           >
