@@ -1,0 +1,22 @@
+# HANDOFF — duyhelloworld.github.io (web cửa hàng Dzuy Dev Studio)
+
+## 2026-12-10 — Tình trạng thật các app + tên/icon store mới
+
+**Đã làm (đã đẩy lên Pages).**
+- `c8de34a` — `index.html` theo tình trạng thật: 5 app trên Play (GoMo, Wallrobe, DinoWar v1.2.0, Edge Control Center v1.1.3, Live Wallpaper 4K), Beauty Camera chờ duyệt, Block Flash + Sound Troll thử nghiệm kín, mục "Đang làm" thêm iOS All in One, GigaBack, DocNest, TripNote. Ô thống kê "app trên Google Play" = 5.
+- `3e26f67` — tên store **Dzuy Dev Studio** (trước: Dzuy Phạm Store) ở `index.html` + `gomo/index.html`; logo đầu trang, favicon, apple-touch-icon, ảnh chia sẻ dùng con cáo neon (dáng ngồi B0, Muse). Nguồn Muse: https://muse.ai/thread/fe2c38aa-f2b8-4f87-a64c-4abc44976abc
+- Kiểm: chụp Chrome headless 390 px + 1280 px, EN + VI, không lỗi JS; trang live đúng sau ~1 phút. Trạng thái lấy từ Play Console (track) + trang Play công khai (5 app).
+
+**Việc phải làm (theo thứ tự).**
+1. **Play Console — user tự làm** (Play API không đổi được): Cài đặt → Tài khoản nhà phát triển → đổi tên "PHẠM ĐỨC DUY" → `Dzuy Dev Studio`; Trang nhà phát triển → Biểu tượng = `img/studio-icon-512.png` (512×512 PNG). Xong thì xác nhận để web và Play khớp tên.
+2. **Ảnh tiêu đề trang nhà phát triển 4096×2304** — chưa có. Cho Muse vẽ cáo B0 khung ngang (palette tím/xanh ngọc/hồng/vàng của store, không chữ); đề xuất dùng dáng "bay lên" (B3) cho khung ngang.
+3. **Beauty Camera**: Console ghi production 1.2.3 (vc9) 100% nhưng trang Play vẫn 404 ở US/VN/IN/BR → đang chờ Google duyệt. Khi trang Play lên: đổi thẻ từ "đang chờ duyệt" sang "trên Google Play · v1.2.3", thêm nút Google Play, `data-step="4"`, tăng ô thống kê 5 → 6.
+4. **Block Flash / Sound Troll** lên production → chuyển thẻ + tăng số ở ô thống kê. **Wallrobe 1.1.0** (đang ở alpha) lên production → đổi `v1.0.0` → `v1.1.0` ở thẻ.
+5. Ô **18 ngôn ngữ** và **805 test tự động** ở `.stats` là số cũ, chưa đếm lại — đếm lại hoặc bỏ (nếu chỉ đúng cho GoMo thì không để ở trang chung).
+6. **FitVibe, Shiba Wallet**: không có commit code từ 9/2026. User quyết: giữ ở "Đang làm", đánh dấu tạm dừng, hay bỏ khỏi trang.
+7. Icon **GigaBack** trong thẻ lấy từ `console-pack/img/icon-512.png` — user liếc lại xem có đúng icon hiện tại không.
+8. Mỗi khi app đổi trạng thái: lấy từ Play Console (`get_releases`) + `curl` trang `play.google.com/store/apps/details?id=<pkg>` (200 = công khai, 404 = chưa); cập nhật `index.html` rồi chờ user nói ok mới push (skill `duy-viber:store-website`).
+
+**Chưa làm / chưa kiểm tay.** Chưa xem trang trên điện thoại thật (chỉ iframe 390 px). Chưa chỉnh `gomo/` ngoài việc đổi tên store. Hai thẻ "Đang làm" DocNest, TripNote chưa có icon thật (đang dùng chữ cái).
+
+**Máy kia chỉ cần**: `git pull` rồi `vb-pull-all` (repo này đã có HANDOFF nên được quét). Repo public (Pages) — không ghi khoá, email hay đường dẫn máy vào file này.
