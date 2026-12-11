@@ -3,6 +3,7 @@
 ## 2026-12-11 — Xác minh Search Console cho trang nhà phát triển Play
 
 - `95c1378` — thêm `googlef88a9ac2e9a8b6e4.html` ở gốc (xác minh tiền tố URL `https://duyhelloworld.github.io/`). Đã live, HTTP 200. **Không xoá file này** — xoá là Search Console mất xác minh.
+- User báo 11/12 đã đổi tên nhà phát triển ở Play Console thành Dzuy Dev Studio; trang Play công khai (GoMo) lúc đó vẫn hiện "PHẠM ĐỨC DUY" — chờ Google cập nhật, kiểm lại bằng `curl` trang details. Biểu tượng trang nhà phát triển: chưa xác nhận.
 - Chờ user: bấm Xác minh trong Search Console, rồi lưu lại trang web ở Play Console. Việc còn lại giữ nguyên như mục 10/12 bên dưới.
 
 ## 2026-12-10 — Tình trạng thật các app + tên/icon store mới
