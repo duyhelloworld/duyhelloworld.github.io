@@ -1,5 +1,10 @@
 # HANDOFF — duyhelloworld.github.io (web cửa hàng Dzuy Dev Studio)
 
+## 2026-12-11 — Xác minh Search Console cho trang nhà phát triển Play
+
+- `95c1378` — thêm `googlef88a9ac2e9a8b6e4.html` ở gốc (xác minh tiền tố URL `https://duyhelloworld.github.io/`). Đã live, HTTP 200. **Không xoá file này** — xoá là Search Console mất xác minh.
+- Chờ user: bấm Xác minh trong Search Console, rồi lưu lại trang web ở Play Console. Việc còn lại giữ nguyên như mục 10/12 bên dưới.
+
 ## 2026-12-10 — Tình trạng thật các app + tên/icon store mới
 
 **Đã làm (đã đẩy lên Pages).**
