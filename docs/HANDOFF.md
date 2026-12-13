@@ -1,5 +1,7 @@
 ## 2026-12-13 (2) — Viết lại trang chủ cho người lạ (CHƯA push, chờ user duyệt)
 
+- Sửa lần 2 (user chê "App nhỏ ???"): tiêu đề "Make your phone prettier / more fun / easier to use" — "Cho điện thoại của bạn đẹp hơn / vui hơn / tiện hơn"; rà lại mọi tagline, footer, meta; luật "không tự hạ thấp" thêm vào CLAUDE.md + skill.
+
 - Luật viết mới (user chốt): không số đếm nội dung app (theme/style/bộ/ngôn ngữ), không ô số to (18 ngôn ngữ, 805 test đã bỏ), không thanh tiến trình, không chữ công nghệ. Ghi ở `CLAUDE.md` repo này + skill `duy-viber:store-website`.
 - `index.html`: hero "Small apps for / App nhỏ cho …", 5 app live hiện đủ với nhãn "Bản mới nhất trên Google Play · vX" (khớp Play 13/12) và nút có logo Google Play. 10 app chưa live gom vào khối `<details id="soon">` "Sắp ra mắt", đóng mặc định, menu "Sắp ra mắt" mở sẵn khối.
 - Xoá trang `gomo/` (Play chỉ trỏ về trang gốc). Ảnh bìa + icon GoMo chuyển sang `img/gomo-cover.jpg`, `img/gomo-icon.png`.

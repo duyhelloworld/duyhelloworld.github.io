@@ -4,6 +4,10 @@ Repo public (GitHub Pages). Luật đầy đủ: skill `duy-viber:store-website`
 
 - **Viết cho người lạ chưa biết gì về studio.** Câu chữ cuốn hút, đúng trọng tâm: app làm gì cho người xem,
   miễn phí không, cài ở đâu, báo lỗi ở đâu. Không khoe.
+- **Không tự hạ thấp**: không viết "app nhỏ", "small apps", "app vặt", "thử nghiệm cho vui". Nói điều người dùng
+  nhận được ("Cho điện thoại của bạn đẹp hơn / vui hơn / tiện hơn"). Bản tiếng Việt viết như người Việt nói, không
+  dịch từng chữ từ tiếng Anh, và không trộn tiếng Anh khi đã có từ Việt ("studio độc lập", không "studio indie").
+- Không hứa điều chưa kiểm ("một chạm", "không quảng cáo", "nhanh nhất"): tra app hoặc trang Play trước.
 - **Không ghi số đếm nội dung app**: số theme, style, bộ hình nền, sticker, ngôn ngữ, giao diện… Các số này đổi
   theo từng bản nên web rất dễ lệch với app. Chips chỉ ghi loại app và một điểm nổi bật, không kèm số.
 - **Không ô số to, không số khoe**: số app, test tự động, lượt cài, traffic. Không thanh tiến trình. Không chữ công nghệ
