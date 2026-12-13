@@ -1,3 +1,11 @@
+## 2026-12-13 (3) — Mô tả trang nhà phát triển trên Play
+
+- User đã cập nhật mô tả thương hiệu (≤140 ký tự) ở Play Console, cùng ý với tiêu đề web:
+  - EN: "Free Android apps that make your phone prettier, more fun and easier to use. Found a bug or have an idea? Just email us."
+  - VI: "Ứng dụng Android miễn phí giúp điện thoại của bạn đẹp hơn, vui hơn, tiện hơn. Gặp lỗi hay có góp ý? Cứ gửi mail cho mình."
+- Đổi câu tiêu đề web thì sửa cả mô tả này cho khớp.
+- Chưa xác nhận: ảnh tiêu đề `img/studio-header-4096.jpg` + biểu tượng trang nhà phát triển đã tải lên Play chưa.
+
 ## 2026-12-13 (2) — Viết lại trang chủ cho người lạ (đã push, user duyệt)
 
 - Sửa lần 2 (user chê "App nhỏ ???"): tiêu đề "Make your phone prettier / more fun / easier to use" — "Cho điện thoại của bạn đẹp hơn / vui hơn / tiện hơn"; rà lại mọi tagline, footer, meta; luật "không tự hạ thấp" thêm vào CLAUDE.md + skill.
