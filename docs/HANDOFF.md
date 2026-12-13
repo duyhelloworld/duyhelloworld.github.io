@@ -1,3 +1,11 @@
+## 2026-12-13 (2) — Viết lại trang chủ cho người lạ (CHƯA push, chờ user duyệt)
+
+- Luật viết mới (user chốt): không số đếm nội dung app (theme/style/bộ/ngôn ngữ), không ô số to (18 ngôn ngữ, 805 test đã bỏ), không thanh tiến trình, không chữ công nghệ. Ghi ở `CLAUDE.md` repo này + skill `duy-viber:store-website`.
+- `index.html`: hero "Small apps for / App nhỏ cho …", 5 app live hiện đủ với nhãn "Bản mới nhất trên Google Play · vX" (khớp Play 13/12) và nút có logo Google Play. 10 app chưa live gom vào khối `<details id="soon">` "Sắp ra mắt", đóng mặc định, menu "Sắp ra mắt" mở sẵn khối.
+- Xoá trang `gomo/` (Play chỉ trỏ về trang gốc). Ảnh bìa + icon GoMo chuyển sang `img/gomo-cover.jpg`, `img/gomo-icon.png`.
+- Kiểm: Chrome headless 1280 px EN + iframe 390 px VI, không tràn ngang. Một agent đóng vai người lạ đã đọc trang cũ và góp ý; các góp ý đó đã đưa vào bản này.
+- Chờ user: xem trang ở máy (mở `index.html`) → nói ok thì push. CSS cũ của `.stats/.steps/.marquee/.hint` còn sót (không dùng), dọn sau.
+
 ## 2026-12-13 — Pull trên máy công ty, kiểm tên Play
 
 - Repo đã khớp origin/main, không có phiên con cần khôi phục, `keys-admin` ok.

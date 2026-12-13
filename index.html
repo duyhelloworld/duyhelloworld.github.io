@@ -6,16 +6,16 @@
     <title>Dzuy Dev Studio</title>
     <meta
       name="description"
-      content="An indie coder from Vietnam building small apps and shipping the ones that work."
+      content="Free, simple Android apps from an indie studio in Vietnam: relax, refresh your home screen, play."
     />
     <meta name="theme-color" content="#09090b" />
     <meta
       property="og:title"
-      content="Dzuy Dev Studio — indie coder from Vietnam"
+      content="Dzuy Dev Studio — small apps, one job each"
     />
     <meta
       property="og:description"
-      content="Small apps by an indie coder from Vietnam. The ones that work go to the store."
+      content="Free, simple Android apps on Google Play from an indie studio in Vietnam."
     />
     <meta
       property="og:image"
@@ -1091,6 +1091,63 @@
       }
       nav a:active { transform: scale(0.96); }
       nav a.lang { font: 600 13px var(--mono); padding: 0 12px; }
+
+      /* ---------- nút Google Play + khối "Sắp ra mắt" ---------- */
+      .play {
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 20px 0 16px;
+        color: #fff;
+        background: #000;
+        border: 1px solid color-mix(in srgb, var(--accent) 55%, #3f3f46);
+      }
+      .play .gp { width: 22px; height: 22px; }
+      .play-txt { display: flex; flex-direction: column; line-height: 1.1; font-size: 16px; font-weight: 700; }
+      .play-txt small { font-size: 10px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }
+      .later {
+        margin-top: 56px;
+        border: 1px solid var(--line-2);
+        border-radius: 24px;
+        background: rgba(17, 17, 22, 0.6);
+        backdrop-filter: blur(10px);
+      }
+      .later summary {
+        list-style: none;
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 16px;
+        padding: 22px 24px;
+      }
+      .later summary::-webkit-details-marker { display: none; }
+      .later-t { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+      .later-s { grid-column: 1; color: var(--ink-2); font-size: 15px; }
+      .later .chev { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 24px; height: 24px; color: var(--ink-2); transition: transform 0.3s var(--spring); }
+      .later[open] .chev { transform: rotate(180deg); }
+      .later-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 10px;
+        margin: 0;
+        padding: 0 16px 16px;
+        list-style: none;
+      }
+      .later-list li {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 14px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: rgba(9, 9, 11, 0.5);
+      }
+      .later-list .mi { flex: none; width: 48px; height: 48px; border-radius: 13px; border: 1px solid var(--line-2); }
+      .later-list .mi.letter { display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #0b0b10; background: var(--accent); }
+      .later-list h3 { margin: 0; font-size: 16px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+      .later-list p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
+      .st { padding: 2px 8px; border-radius: 999px; font: 600 11px var(--mono); border: 1px solid var(--line-2); color: var(--ink-2); }
+      .st.s-review { color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); }
+      .st.s-test { color: var(--cyan); border-color: rgba(34, 211, 238, 0.4); }
       /* giữ tay trên nền là để chơi hiệu ứng: không bật menu/kính lúp chọn chữ của iOS/Android */
       .hero, .marquee, .lab-sub, h2 { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
       body { -webkit-tap-highlight-color: transparent; }
@@ -1168,8 +1225,6 @@
         letter-spacing: -0.02em;
         text-wrap: balance;
       }
-      .motto::before { content: "“"; color: var(--violet); }
-      .motto::after { content: "”"; color: var(--cyan); }
       .contact .note {
         margin: 22px 0 10px;
         font-size: 14px;
@@ -1265,7 +1320,7 @@
           ><span class="mark" aria-hidden="true"><img src="img/studio-mark.png" width="36" height="36" alt="" /></span>Dzuy Dev Studio</a
         >
         <nav aria-label="Main" data-vi-aria-label="Chính">
-          <a href="#apps" data-vi="Ứng dụng">Apps</a><a href="#lab" data-vi="Đang làm">In progress</a><a href="#contact" data-vi="Liên hệ">Contact</a
+          <a href="#apps" data-vi="Ứng dụng">Apps</a><a href="#soon" data-vi="Sắp ra mắt">Coming soon</a><a href="#contact" data-vi="Liên hệ">Contact</a
           ><a class="lang" id="lang" href="?lang=vi" hreflang="vi" lang="vi">VI</a>
         </nav>
       </div>
@@ -1275,105 +1330,63 @@
       <div class="wrap hero">
         <p class="eyebrow fade" style="--d: 0ms">
           <span class="dot" aria-hidden="true"></span
-          ><span data-vi="indie coder việt nam · đang build sản phẩm">indie coder from vietnam · building products</span>
+          ><span data-vi="studio indie · làm tại Việt Nam">indie studio · made in Vietnam</span>
         </p>
         <h1
-          aria-label="Think it, build it. Today: games, utilities, finance apps, a wooden fish…"
-          data-vi-aria-label="Nghĩ ra là làm. Hôm nay: game, tiện ích, tài chính, gõ mõ…"
+          aria-label="Small apps for a calmer mind, a fresh home screen, a quick game break."
+          data-vi-aria-label="App nhỏ cho đầu óc nhẹ nhõm, màn hình mới, phút giải trí ngắn."
         >
           <span aria-hidden="true">
-            <span class="w" style="--i: 0" data-vi="Nghĩ">Think</span>
-            <span class="w" style="--i: 1" data-vi="ra là">it,</span>
-            <span class="w grad" style="--i: 2" data-vi="làm.">build it.</span><br />
-            <span class="w" style="--i: 3" data-vi="Hôm nay:">Today:</span>
-            <span class="w" style="--i: 4"
+            <span class="w" style="--i: 0" data-vi="App nhỏ">Small apps</span>
+            <span class="w" style="--i: 1" data-vi="cho">for</span><br />
+            <span class="w" style="--i: 2"
               ><span class="doi" id="doi"
-                ><span class="on grad" data-vi="game nhỏ.">small games.</span
-                ><span class="grad" data-vi="app tiện ích.">utility apps.</span
-                ><span class="grad" data-vi="app tài chính.">finance apps.</span
-                ><span class="grad" data-vi="app gõ mõ.">a wooden fish.</span
-                ><span class="grad" data-vi="thứ chưa có tên.">unnamed things.</span></span
+                ><span class="on grad" data-vi="đầu óc nhẹ nhõm.">a calmer mind.</span
+                ><span class="grad" data-vi="màn hình mới.">a fresh home screen.</span
+                ><span class="grad" data-vi="phút giải trí ngắn.">a quick game break.</span
+                ><span class="grad" data-vi="thao tác một tay.">one-thumb controls.</span></span
               ></span
             >
           </span>
         </h1>
-        <p class="lead fade" style="--d: 600ms" data-vi="Code cùng AI. Test bằng máy thật. Lên store.">
-          Built with AI. Tested on real phones. Shipped to the store.
+        <p class="lead fade" style="--d: 600ms" data-vi="Miễn phí trên Google Play. Mỗi app làm đúng một việc, đơn giản, dễ dùng.">
+          Free on Google Play. Each app does one job, simply.
         </p>
         <div class="cta fade" style="--d: 750ms">
           <a class="btn btn-primary magnet" href="#apps">
             <span data-vi="Xem app">See the apps</span>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
-          <a class="btn btn-ghost magnet" href="mailto:phamducduy2915@gmail.com" data-vi="Nhắn mình">Say hi</a>
-        </div>
-        <p class="hint fade" style="--d: 1100ms" aria-hidden="true">
-          <span class="chuot" data-vi="rê chuột · bấm lên nền">move the mouse · click the background</span
-          ><span class="cham-tay" data-vi="chạm giữ lên nền">touch and hold the background</span>
-        </p>
-
-        <div class="stats" data-reveal>
-          <div><b data-dem="5">0</b><span data-vi="app trên Google Play">apps on Google Play</span></div>
-          <div><b data-dem="18">0</b><span data-vi="ngôn ngữ">languages</span></div>
-          <div><b data-dem="805">0</b><span data-vi="test tự động">automated tests</span></div>
-        </div>
-      </div>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="track">
-          <span>games</span><span>utilities</span><span>finance</span
-          ><span>health</span><span>fun</span><span>widgets</span
-          ><span>Kotlin</span><span>Compose</span><span>AI pair-coding</span>
-          <span>games</span><span>utilities</span><span>finance</span
-          ><span>health</span><span>fun</span><span>widgets</span
-          ><span>Kotlin</span><span>Compose</span><span>AI pair-coding</span>
+          <a class="btn btn-ghost magnet" href="#contact" data-vi="Góp ý, báo lỗi">Feedback &amp; bugs</a>
         </div>
       </div>
 
       <section id="apps">
         <div class="wrap">
-          <h2 data-reveal data-vi="Ứng dụng.">Apps.</h2>
+          <h2 data-reveal data-vi="Trên Google Play.">On Google Play.</h2>
           <ul class="app-grid">
             <li class="app-card" style="--accent: #e0a458" data-reveal>
               <div class="halo" aria-hidden="true"></div>
               <div class="shell">
                 <div class="cover">
-                  <span class="tag-live" data-vi="trên Google Play · v1.3.1">on Google Play · v1.3.1</span>
-                  <img src="gomo/img/gomo-co_tuong.jpg" width="506" height="900" alt="" loading="lazy" />
+                  <span class="tag-live" data-vi="Bản mới nhất trên Google Play · v1.3.1">Latest on Google Play · v1.3.1</span>
+                  <img src="img/gomo-cover.jpg" width="506" height="900" alt="" loading="lazy" />
                 </div>
                 <div class="body">
-                  <img class="icon" src="gomo/img/gomo-icon.png" width="68" height="68" alt="" />
-                  <h3><a href="gomo/" data-vi="Gõ mõ hạ nghiệp">Woodfish: Stress Tap Counter</a></h3>
-                  <p class="tagline" data-vi="Gõ một tiếng, đếm một tiếng.">One tap, one count.</p>
+                  <img class="icon" src="img/gomo-icon.png" width="68" height="68" alt="" />
+                  <h3 data-vi="Gõ mõ hạ nghiệp">Woodfish: Stress Tap Counter</h3>
+                  <p class="tagline" data-vi="Gõ một tiếng mõ, thở ra một hơi, nhẹ cả ngày.">Tap the wooden fish, breathe out, let the day go.</p>
                   <ul class="chips">
-                    <li>Android</li>
-                    <li data-vi="miễn phí">free</li>
-                    <li data-vi="10 bộ mõ">10 fish sets</li>
+                    <li data-vi="thư giãn">relax</li>
                     <li>widget</li>
                   </ul>
-                  <ol class="steps" data-step="4"></ol>
                   <div class="row">
                     <a class="play" href="https://play.google.com/store/apps/details?id=com.duypd.gomo">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.6-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z" />
-                      </svg>
-                      Google Play
+                      <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#ffce00" d="m17.2 15.4-3.4-3.4 3.4-3.4 4 2.3c1 .6 1 1.6 0 2.2Z"/><path fill="#ff3a44" d="M17.2 15.4 13.8 12 3.6 22.2c.4.2.9.2 1.4-.1Z"/><path fill="#00f076" d="M17.2 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.8 12Z"/></svg>
+                      <span class="play-txt"><small data-vi="Tải trên">Get it on</small>Google Play</span>
                     </a>
-                    <span class="more" aria-hidden="true"
-                      ><span data-vi="gõ thử trên web">try it on the web</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                    ></span>
                   </div>
                 </div>
               </div>
@@ -1382,25 +1395,21 @@
               <div class="halo" aria-hidden="true"></div>
               <div class="shell">
                 <div class="cover">
-                  <span class="tag-live" data-vi="trên Google Play · v1.0.0">on Google Play · v1.0.0</span>
+                  <span class="tag-live" data-vi="Bản mới nhất trên Google Play · v1.0.0">Latest on Google Play · v1.0.0</span>
                   <img src="img/wallrobe-cover.jpg" width="720" height="351" alt="" loading="lazy" />
                 </div>
                 <div class="body">
                   <img class="icon" src="img/wallrobe-icon.png" width="68" height="68" alt="" />
                   <h3>Wallrobe</h3>
-                  <p class="tagline" data-vi="Hơn 170 bộ hình nền kèm widget cho màn hình chính.">170+ home screen themes: wallpapers with matching widgets.</p>
+                  <p class="tagline" data-vi="Hình nền đi kèm widget đồng bộ: đổi cả màn hình chính chỉ bằng một chạm.">Wallpapers with matching widgets: a whole new home screen in one tap.</p>
                   <ul class="chips">
-                    <li>Android</li>
-                    <li data-vi="10 loại widget">10 widget types</li>
-                    <li data-vi="176 bộ">176 sets</li>
+                    <li data-vi="cá nhân hoá">personalize</li>
+                    <li>widget</li>
                   </ul>
-                  <ol class="steps" data-step="4"></ol>
                   <div class="row">
                     <a class="play" href="https://play.google.com/store/apps/details?id=com.duypd.wallrobe">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.6-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z" />
-                      </svg>
-                      Google Play
+                      <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#ffce00" d="m17.2 15.4-3.4-3.4 3.4-3.4 4 2.3c1 .6 1 1.6 0 2.2Z"/><path fill="#ff3a44" d="M17.2 15.4 13.8 12 3.6 22.2c.4.2.9.2 1.4-.1Z"/><path fill="#00f076" d="M17.2 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.8 12Z"/></svg>
+                      <span class="play-txt"><small data-vi="Tải trên">Get it on</small>Google Play</span>
                     </a>
                   </div>
                 </div>
@@ -1410,270 +1419,162 @@
               <div class="halo" aria-hidden="true"></div>
               <div class="shell">
                 <div class="cover">
-                  <span class="tag-live" data-vi="trên Google Play · v1.2.0">on Google Play · v1.2.0</span>
+                  <span class="tag-live" data-vi="Bản mới nhất trên Google Play · v1.2.0">Latest on Google Play · v1.2.0</span>
                   <img src="img/dinowar-cover.jpg" width="720" height="351" alt="" loading="lazy" />
                 </div>
                 <div class="body">
                   <img class="icon" src="img/dinowar-icon.png" width="68" height="68" alt="" />
                   <h3>DinoWar</h3>
-                  <p class="tagline" data-vi="Làm khủng long con: săn mồi, lớn lên và thống trị Rừng Nguyên Sinh.">Be a baby dinosaur: hunt, grow up and rule the Primeval Forest.</p>
+                  <p class="tagline" data-vi="Khởi đầu là khủng long con. Săn mồi, lớn lên, làm chúa tể Rừng Nguyên Sinh.">Start as a baby dinosaur. Hunt, grow up, rule the Primeval Forest.</p>
                   <ul class="chips">
-                    <li>Android</li>
                     <li data-vi="game 3D">3D game</li>
-                    <li>Unity</li>
+                    <li data-vi="phiêu lưu">adventure</li>
                   </ul>
-                  <ol class="steps" data-step="4"></ol>
                   <div class="row">
                     <a class="play" href="https://play.google.com/store/apps/details?id=com.dinowar.game">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.6-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z" />
-                      </svg>
-                      Google Play
+                      <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#ffce00" d="m17.2 15.4-3.4-3.4 3.4-3.4 4 2.3c1 .6 1 1.6 0 2.2Z"/><path fill="#ff3a44" d="M17.2 15.4 13.8 12 3.6 22.2c.4.2.9.2 1.4-.1Z"/><path fill="#00f076" d="M17.2 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.8 12Z"/></svg>
+                      <span class="play-txt"><small data-vi="Tải trên">Get it on</small>Google Play</span>
                     </a>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="app-card" style="--accent: #60a5fa; --d: 360ms" data-reveal>
+            <li class="app-card" style="--accent: #60a5fa" data-reveal>
               <div class="halo" aria-hidden="true"></div>
               <div class="shell">
                 <div class="cover">
-                  <span class="tag-live" data-vi="trên Google Play · v1.1.3">on Google Play · v1.1.3</span>
+                  <span class="tag-live" data-vi="Bản mới nhất trên Google Play · v1.1.3">Latest on Google Play · v1.1.3</span>
                   <img src="img/ecc-cover.jpg" width="604" height="420" alt="" loading="lazy" />
                 </div>
                 <div class="body">
                   <img class="icon" src="img/ecc-icon.png" width="68" height="68" alt="" />
                   <h3>Edge Control Center</h3>
-                  <p class="tagline" data-vi="Vuốt từ mép màn hình, bảng điều khiển trượt ra.">Swipe from the screen edge and a control panel slides out.</p>
+                  <p class="tagline" data-vi="Vuốt từ mép màn hình, bảng điều khiển nhanh trượt ra ngay dưới ngón cái.">Swipe from the screen edge and your quick controls slide out, right under your thumb.</p>
                   <ul class="chips">
-                    <li>Android</li>
-                    <li data-vi="46 theme">46 themes</li>
-                    <li data-vi="17 ngôn ngữ">17 languages</li>
+                    <li data-vi="tiện ích">utility</li>
+                    <li data-vi="một tay">one-handed</li>
                   </ul>
-                  <ol class="steps" data-step="4"></ol>
                   <div class="row">
                     <a class="play" href="https://play.google.com/store/apps/details?id=com.duyhelloworld.customcontrol">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.6-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z" />
-                      </svg>
-                      Google Play
+                      <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#ffce00" d="m17.2 15.4-3.4-3.4 3.4-3.4 4 2.3c1 .6 1 1.6 0 2.2Z"/><path fill="#ff3a44" d="M17.2 15.4 13.8 12 3.6 22.2c.4.2.9.2 1.4-.1Z"/><path fill="#00f076" d="M17.2 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.8 12Z"/></svg>
+                      <span class="play-txt"><small data-vi="Tải trên">Get it on</small>Google Play</span>
                     </a>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="app-card" style="--accent: #818cf8" data-reveal>
+            <li class="app-card" style="--accent: #818cf8; --d: 120ms" data-reveal>
               <div class="halo" aria-hidden="true"></div>
               <div class="shell">
                 <div class="cover">
-                  <span class="tag-live" data-vi="trên Google Play · v1.0.0">on Google Play · v1.0.0</span>
+                  <span class="tag-live" data-vi="Bản mới nhất trên Google Play · v1.0.0">Latest on Google Play · v1.0.0</span>
                   <img src="img/lw4k-cover.jpg" width="720" height="351" style="object-position: 100% 50%" alt="" loading="lazy" />
                 </div>
                 <div class="body">
                   <img class="icon" src="img/lw4k-icon.png" width="68" height="68" alt="" />
                   <h3>Live Wallpaper 4K</h3>
-                  <p class="tagline" data-vi="Hình nền động 4K, xem thử cùng đồng hồ của bạn.">4K live & HD wallpapers, previewed with your clock.</p>
+                  <p class="tagline" data-vi="Hình nền động 4K. Xem thử cùng đồng hồ của bạn trước khi đặt.">4K live wallpapers. Preview each one with your own clock before you set it.</p>
                   <ul class="chips">
-                    <li>Android</li>
-                    <li data-vi="hình nền động">live wallpapers</li>
+                    <li data-vi="hình nền">wallpaper</li>
                     <li>4K</li>
                   </ul>
-                  <ol class="steps" data-step="4"></ol>
                   <div class="row">
                     <a class="play" href="https://play.google.com/store/apps/details?id=com.duyhelloworld.livewallpaper4k">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.6-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z" />
-                      </svg>
-                      Google Play
+                      <svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#ffce00" d="m17.2 15.4-3.4-3.4 3.4-3.4 4 2.3c1 .6 1 1.6 0 2.2Z"/><path fill="#ff3a44" d="M17.2 15.4 13.8 12 3.6 22.2c.4.2.9.2 1.4-.1Z"/><path fill="#00f076" d="M17.2 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.8 12Z"/></svg>
+                      <span class="play-txt"><small data-vi="Tải trên">Get it on</small>Google Play</span>
                     </a>
                   </div>
                 </div>
               </div>
             </li>
-            <li class="app-card" style="--accent: #f5a524; --d: 120ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="cover">
-                  <span class="tag-live test" data-vi="đang chờ duyệt · v1.2.3">in review · v1.2.3</span>
-                  <img src="img/beauty-cover.jpg" width="720" height="351" style="object-position: 100% 50%" alt="" loading="lazy" />
-                </div>
-                <div class="body">
-                  <img class="icon" src="img/beauty-icon.png" width="68" height="68" alt="" />
-                  <h3>Beauty Camera</h3>
-                  <p class="tagline" data-vi="Sticker AR và mặt nạ bám theo khuôn mặt.">Cute AR stickers and masks that follow your face.</p>
-                  <ul class="chips">
-                    <li>Android</li>
-                    <li data-vi="sticker AR">AR stickers</li>
-                    <li data-vi="20+ bộ">20+ packs</li>
-                  </ul>
-                  <ol class="steps" data-step="3"></ol>
-                  <div class="row">
-                    <span class="soon-note" data-vi="đang chờ Google duyệt bản công khai">public release in review</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-            <li class="app-card" style="--accent: #a855f7; --d: 240ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="cover">
-                  <span class="tag-live test" data-vi="thử nghiệm kín · v0.1.0">closed testing · v0.1.0</span>
-                  <img src="img/blockflash-cover.jpg" width="720" height="351" style="object-position: 100% 50%" alt="" loading="lazy" />
-                </div>
-                <div class="body">
-                  <img class="icon" src="img/blockflash-icon.png" width="68" height="68" alt="" />
-                  <h3>Block Flash</h3>
-                  <p class="tagline" data-vi="Kéo khối, xoá hàng, nối combo.">Drag blocks, clear lines, chase combos.</p>
-                  <ul class="chips">
-                    <li>Android</li>
-                    <li data-vi="game xếp khối">puzzle game</li>
-                    <li data-vi="17 giao diện">17 looks</li>
-                  </ul>
-                  <ol class="steps" data-step="3"></ol>
-                  <div class="row">
-                    <span class="soon-note" data-vi="sắp lên Google Play">coming to Google Play</span>
-                  </div>
-                </div>
-              </div>
-            </li>
-            <li class="app-card" style="--accent: #c6f432; --d: 360ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="cover">
-                  <span class="tag-live test" data-vi="thử nghiệm kín · v1.0.0">closed testing · v1.0.0</span>
-                  <img src="img/soundtroll-cover.jpg" width="720" height="351" style="object-position: 100% 50%" alt="" loading="lazy" />
-                </div>
-                <div class="body">
-                  <img class="icon" src="img/soundtroll-icon.png" width="68" height="68" alt="" />
-                  <h3>Sound Troll</h3>
-                  <p class="tagline" data-vi="Chạm meme, nghe tiếng, chia sẻ.">Tap a meme. Hear it. Share it.</p>
-                  <ul class="chips">
-                    <li>Android</li>
-                    <li data-vi="âm thanh meme">meme sounds</li>
-                    <li>GIF</li>
-                  </ul>
-                  <ol class="steps" data-step="3"></ol>
-                  <div class="row">
-                    <span class="soon-note" data-vi="sắp lên Google Play">coming to Google Play</span>
-                  </div>
-                </div>
-              </div>
-            </li>
           </ul>
-        </div>
-      </section>
 
-      <section id="lab" class="lab">
-        <div class="wrap">
-          <h2 data-reveal data-vi="Đang làm.">In progress.</h2>
-          <p class="lab-sub" data-reveal data-vi="Chưa lên store. Cập nhật 10/12/2026.">Not on the store yet. Updated Dec 10, 2026.</p>
-          <ul class="app-grid">
-            <li class="app-card dev" style="--accent: #38bdf8; --d: 0ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="body">
-                  <img class="icon" src="img/iosaio-icon.png" width="56" height="56" alt="" />
-                  <h3>iOS All in One</h3>
-                  <p class="tagline" data-vi="Widget, island, StandBy và icon kiểu iOS cho Android.">iOS-style widgets, island, StandBy and icons for Android.</p>
-                  <ol class="steps" data-step="2"></ol>
-                  <p class="state" data-vi="&lt;b&gt;Thử nghiệm nội bộ · v1.0.0.&lt;/b&gt; Đang thử trên máy thật.">
-                    <b>Internal testing · v1.0.0.</b> Being tried on real phones.
-                  </p>
+          <details class="later" id="soon" data-reveal>
+            <summary>
+              <span class="later-t" data-vi="Sắp ra mắt">Coming soon</span>
+              <span class="later-s" data-vi="Đang thử nghiệm hoặc đang làm. Lên Google Play là có mặt ở trên.">Still in testing or being built. They move up here once they're on Google Play.</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <ul class="later-list">
+              <li style="--accent: #f5a524">
+                <img class="mi" src="img/beauty-icon.png" width="48" height="48" alt="" loading="lazy" />
+                <div>
+                  <h3>Beauty Camera <span class="st s-review" data-vi="Đang chờ duyệt">In review</span></h3>
+                  <p data-vi="Sticker AR và mặt nạ dễ thương bám theo khuôn mặt.">Cute AR stickers and masks that follow your face.</p>
                 </div>
-              </div>
-            </li>
-            <li class="app-card dev" style="--accent: #2dd4bf; --d: 120ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="body">
-                  <img class="icon" src="img/gigaback-icon.png" width="56" height="56" alt="" />
-                  <h3>GigaBack</h3>
-                  <p class="tagline" data-vi="Dọn máy: ảnh trùng, file sót, app rác.">Free up space: duplicate photos, leftover files, junk apps.</p>
-                  <ol class="steps" data-step="2"></ol>
-                  <p class="state" data-vi="&lt;b&gt;Sắp thử nghiệm · v1.0.0.&lt;/b&gt; Đã xong code, đang soạn trang store.">
-                    <b>Testing soon · v1.0.0.</b> Code done, store page in progress.
-                  </p>
+              </li>
+              <li style="--accent: #a855f7">
+                <img class="mi" src="img/blockflash-icon.png" width="48" height="48" alt="" loading="lazy" />
+                <div>
+                  <h3>Block Flash <span class="st s-test" data-vi="Đang thử nghiệm">Testing</span></h3>
+                  <p data-vi="Kéo khối, xoá hàng, nối combo.">Drag blocks, clear lines, chase combos.</p>
                 </div>
-              </div>
-            </li>
-            <li class="app-card dev" style="--accent: #f87171; --d: 240ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="body">
-                  <span class="icon letter" aria-hidden="true">T</span>
-                  <h3>Tết Đến Rồi</h3>
-                  <p class="tagline" data-vi="Đếm ngày tới Tết, giữ kỉ niệm cả năm.">Count down to Lunar New Year and keep a year of memories.</p>
-                  <ol class="steps" data-step="2"></ol>
-                  <p class="state" data-vi="&lt;b&gt;Sắp thử nghiệm · v1.0.0.&lt;/b&gt; Bản build đã ký, chờ lên thử nghiệm nội bộ.">
-                    <b>Testing soon · v1.0.0.</b> Signed build ready for internal testing.
-                  </p>
+              </li>
+              <li style="--accent: #c6f432">
+                <img class="mi" src="img/soundtroll-icon.png" width="48" height="48" alt="" loading="lazy" />
+                <div>
+                  <h3>Sound Troll <span class="st s-test" data-vi="Đang thử nghiệm">Testing</span></h3>
+                  <p data-vi="Chạm meme, nghe tiếng, gửi bạn bè.">Tap a meme. Hear it. Share it.</p>
                 </div>
-              </div>
-            </li>
-            <li class="app-card dev" style="--accent: #f97316; --d: 360ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="body">
-                  <span class="icon letter" aria-hidden="true">D</span>
-                  <h3>DocNest</h3>
-                  <p class="tagline" data-vi="Công cụ PDF: gộp, tách, khoá, chuyển đổi.">PDF tools: merge, split, lock and convert.</p>
-                  <ol class="steps" data-step="2"></ol>
-                  <p class="state" data-vi="&lt;b&gt;Đang code.&lt;/b&gt; Đã có công cụ trang và PDF ↔ ảnh.">
-                    <b>Developing.</b> Page tools and PDF ↔ image done.
-                  </p>
+              </li>
+              <li style="--accent: #38bdf8">
+                <img class="mi" src="img/iosaio-icon.png" width="48" height="48" alt="" loading="lazy" />
+                <div>
+                  <h3>iOS All in One <span class="st s-test" data-vi="Đang thử nghiệm">Testing</span></h3>
+                  <p data-vi="Widget, island, StandBy và icon kiểu iOS cho Android.">iOS-style widgets, island, StandBy and icons for Android.</p>
                 </div>
-              </div>
-            </li>
-            <li class="app-card dev" style="--accent: #06b6d4; --d: 480ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="body">
-                  <span class="icon letter" aria-hidden="true">N</span>
-                  <h3>TripNote</h3>
-                  <p class="tagline" data-vi="Chia sẻ chuyến đi theo từng địa điểm.">Share travel moments, place by place.</p>
-                  <ol class="steps" data-step="2"></ol>
-                  <p class="state" data-vi="&lt;b&gt;Đang code.&lt;/b&gt; Đã có bản đồ, bài đăng, đồng bộ đám mây.">
-                    <b>Developing.</b> Map, posts and cloud sync work.
-                  </p>
+              </li>
+              <li style="--accent: #2dd4bf">
+                <img class="mi" src="img/gigaback-icon.png" width="48" height="48" alt="" loading="lazy" />
+                <div>
+                  <h3>GigaBack <span class="st s-test" data-vi="Sắp thử nghiệm">Testing soon</span></h3>
+                  <p data-vi="Tìm ảnh trùng, file sót, app bỏ quên rồi dọn cho máy nhẹ.">Find duplicate photos, leftover files and unused apps, then free up space.</p>
                 </div>
-              </div>
-            </li>
-            <li class="app-card dev" style="--accent: #4ade80; --d: 600ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="body">
-                  <span class="icon letter" aria-hidden="true">F</span>
-                  <h3>FitVibe</h3>
-                  <p class="tagline" data-vi="Theo dõi chạy bộ bằng GPS và đếm calo đồ ăn bằng ảnh.">GPS run tracking and calorie counting from food photos.</p>
-                  <ol class="steps" data-step="2"></ol>
-                  <p class="state" data-vi="&lt;b&gt;Bản chạy thử.&lt;/b&gt; Đã có chạy bộ, quét đồ ăn, widget.">
-                    <b>Prototype.</b> Runs, food scanning and widgets work.
-                  </p>
+              </li>
+              <li style="--accent: #f87171">
+                <span class="mi letter" aria-hidden="true">T</span>
+                <div>
+                  <h3>Tết Đến Rồi <span class="st s-test" data-vi="Sắp thử nghiệm">Testing soon</span></h3>
+                  <p data-vi="Đếm ngày tới Tết, giữ kỉ niệm cả năm.">Count down to Lunar New Year and keep a year of memories.</p>
                 </div>
-              </div>
-            </li>
-            <li class="app-card dev" style="--accent: #fbbf24; --d: 720ms" data-reveal>
-              <div class="halo" aria-hidden="true"></div>
-              <div class="shell">
-                <div class="body">
-                  <img class="icon" src="img/shiba-icon.png" width="56" height="56" alt="" />
-                  <h3>Shiba Wallet</h3>
-                  <p class="tagline" data-vi="Ghi chi tiêu cá nhân, dữ liệu chỉ nằm trên máy.">Personal expense tracker; your data stays on your phone.</p>
-                  <ol class="steps" data-step="2"></ol>
-                  <p class="state" data-vi="&lt;b&gt;Đang code.&lt;/b&gt; Đang dựng các tính năng chính.">
-                    <b>Developing.</b> Core features under way.
-                  </p>
+              </li>
+              <li style="--accent: #f97316">
+                <span class="mi letter" aria-hidden="true">D</span>
+                <div>
+                  <h3>DocNest <span class="st s-build" data-vi="Đang làm">Building</span></h3>
+                  <p data-vi="Gộp, tách, khoá, chuyển đổi PDF ngay trên điện thoại.">Merge, split, lock and convert PDFs on your phone.</p>
                 </div>
-              </div>
-            </li>
-          </ul>
+              </li>
+              <li style="--accent: #06b6d4">
+                <span class="mi letter" aria-hidden="true">N</span>
+                <div>
+                  <h3>TripNote <span class="st s-build" data-vi="Đang làm">Building</span></h3>
+                  <p data-vi="Kể lại chuyến đi theo từng địa điểm.">Share your trips, place by place.</p>
+                </div>
+              </li>
+              <li style="--accent: #4ade80">
+                <span class="mi letter" aria-hidden="true">F</span>
+                <div>
+                  <h3>FitVibe <span class="st s-build" data-vi="Đang làm">Building</span></h3>
+                  <p data-vi="Theo dõi chạy bộ, đếm calo từ ảnh món ăn.">Track your runs and count calories from a food photo.</p>
+                </div>
+              </li>
+              <li style="--accent: #fbbf24">
+                <img class="mi" src="img/shiba-icon.png" width="48" height="48" alt="" loading="lazy" />
+                <div>
+                  <h3>Shiba Wallet <span class="st s-build" data-vi="Đang làm">Building</span></h3>
+                  <p data-vi="Ghi chi tiêu, dữ liệu chỉ nằm trên máy bạn.">Track your spending. Your data stays on your phone.</p>
+                </div>
+              </li>
+            </ul>
+          </details>
         </div>
       </section>
 
       <div class="wrap">
         <div class="contact" id="contact" data-reveal>
-          <p class="motto" data-vi="Mọi thứ đều xứng đáng được trải nghiệm một lần.">Everything deserves to be tried once.</p>
-          <p class="note" data-vi="Gặp lỗi trong app, muốn góp ý hay đề xuất tính năng? Gửi mình qua mail.">Found a bug in an app, have feedback or a feature idea? Send me an email.</p>
+          <p class="motto" data-vi="Gặp lỗi, hay ước app làm được thêm điều gì?">Found a bug, or wish an app did one more thing?</p>
+          <p class="note" data-vi="Viết cho mình. Mình tự đọc từng mail.">Write to me. I read every email myself.</p>
           <a class="mail" href="mailto:phamducduy2915@gmail.com"
             >phamducduy2915@gmail.com</a
           >
@@ -1706,15 +1607,11 @@
           lg.hreflang = lg.lang = "en";
           lg.textContent = "EN";
         }
-        // thanh 4 bước tình trạng: data-step = số bước đã tới (1 ý tưởng … 4 Google Play)
-        const BUOC = vi
-          ? ["Ý tưởng", "Đang code", "Thử nghiệm kín", "Google Play"]
-          : ["Idea", "Building", "Closed testing", "Google Play"];
-        document.querySelectorAll(".steps[data-step]").forEach((ol) => {
-          const n = +ol.dataset.step;
-          ol.setAttribute("aria-label", (vi ? "Tình trạng: " : "Status: ") + BUOC[n - 1]);
-          ol.innerHTML = BUOC.map((t, i) => `<li class="${i < n - 1 || n === 4 ? "done" : i === n - 1 ? "now" : ""}">${t}</li>`).join("");
-        });
+        // tới bằng #soon (menu "Sắp ra mắt") thì mở sẵn khối
+        const soon = document.getElementById("soon");
+        const moSoon = () => location.hash === "#soon" && soon && (soon.open = true);
+        moSoon();
+        addEventListener("hashchange", moSoon);
 
         requestAnimationFrame(() => document.body.classList.add("ready"));
 
@@ -1885,7 +1782,7 @@
             confetti({ ...chung, particleCount: 22, spread: 360, startVelocity: 44, gravity: 0.5, decay: 0.88, ticks: 70, scalar: 0.5, shapes: ["circle"] });
           };
           addEventListener("click", (e) => {
-            if (e.target.closest("a, button, input, textarea, select, .app-card")) return;
+            if (e.target.closest("a, button, input, textarea, select, summary, .app-card, .later")) return;
             no(e.clientX, e.clientY);
           });
         }
