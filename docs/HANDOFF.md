@@ -2,7 +2,9 @@
 
 - Repo đã khớp origin/main, không có phiên con cần khôi phục, `keys-admin` ok.
 - Trang Play công khai (GoMo, DinoWar) giờ hiện **Dzuy Dev Studio** (15 lần); còn 2 chỗ "PHẠM ĐỨC DUY" (có thể là tên pháp lý/địa chỉ nhà phát triển, không phải tên hiển thị). Mục 1 của danh sách 10/12 coi như xong phần tên; biểu tượng trang nhà phát triển + trang web ở Play Console vẫn chờ user xác nhận.
-- Việc kế tiếp giữ nguyên danh sách 10/12 (ảnh tiêu đề 4096×2304 bằng Muse, Beauty Camera, v.v.).
+- **Ảnh tiêu đề trang nhà phát triển xong**: `img/studio-header-4096.jpg` (4096×2304, JPEG q80, ~850 KB — Play giới hạn 1 MB). Cáo neon đeo tai nghe đang bay lên, nằm giữa, hai bên là nền tối để Play cắt trên điện thoại. Muse tự phóng lên 4096 nên soi 100% hơi mềm, không vỡ. Chờ user tải lên Play Console → Trang nhà phát triển → Ảnh tiêu đề. Chat Muse: "Create neon fox game banner".
+- Mẹo muse-cli khi MCP muse tắt: `--chat <url thread>` không gửi vào thread cũ mà chỉ trả câu cuối; `--media` không kèm tên chat thì lấy chat chính (ảnh/video cũ). Luôn dùng `--new-thread`, rồi `--media "<tên chat>" --download`.
+- Việc kế tiếp giữ nguyên danh sách 10/12 (Beauty Camera, ô thống kê, v.v.).
 
 # HANDOFF — duyhelloworld.github.io (web cửa hàng Dzuy Dev Studio)
 
