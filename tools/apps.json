@@ -1,0 +1,17 @@
+[
+  {"name": "Woodfish / Gõ mõ hạ nghiệp", "pkg": "com.duypd.gomo"},
+  {"name": "Wallrobe", "pkg": "com.duypd.wallrobe"},
+  {"name": "DinoWar", "pkg": "com.dinowar.game"},
+  {"name": "Edge Control Center", "pkg": "com.duyhelloworld.customcontrol"},
+  {"name": "Live Wallpaper 4K", "pkg": "com.duyhelloworld.livewallpaper4k"},
+  {"name": "Beauty Camera", "pkg": "com.duypd.beautycamera"},
+  {"name": "Block Flash", "pkg": "com.duypd.blockflash"},
+  {"name": "Sound Troll", "pkg": "com.duypd.soundtroll"},
+  {"name": "iOS All in One", "pkg": "com.duyhelloworld.iosaio"},
+  {"name": "GigaBack", "pkg": "com.duyhelloworld.gigaback"},
+  {"name": "Tết Đến Rồi", "pkg": "com.duyhelloworld.tetdenroi"},
+  {"name": "DocNest", "pkg": "com.duypd.documenttool"},
+  {"name": "TripNote", "pkg": "com.duydev.tripnote"},
+  {"name": "FitVibe", "pkg": "com.fitvibe.app"},
+  {"name": "Shiba Wallet", "pkg": "com.shiba.wallet"}
+]

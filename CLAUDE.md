@@ -20,3 +20,11 @@ Repo public (GitHub Pages). Luật đầy đủ: skill `duy-viber:store-website`
 - Mọi chữ có hai bản: tiếng Anh trong thẻ, tiếng Việt trong `data-vi`.
 - Không xoá `googlef88a9ac2e9a8b6e4.html` (xác minh Search Console). Không sửa `app-ads.txt`.
 - Không ghi khoá, email cá nhân mới hay đường dẫn máy vào repo này.
+
+## Kiểm trạng thái Play tự động
+
+- `python3 tools/play-status.py` (máy có lệnh tắt `play-check`): so 15 app trong `tools/apps.json` với trang Play công khai.
+  `--apply` sửa phiên bản lệch trên thẻ live; app mới lên Play mà còn ở "Sắp ra mắt" thì chỉ báo (thẻ cần ảnh bìa, tagline).
+  Thoát 1 khi web lệch Play. App mới → thêm vào `tools/apps.json`.
+- `.github/workflows/play-status.yml` chạy 9:00 VN mỗi ngày: tự commit phiên bản mới, mở issue "Play status: web cần cập nhật"
+  khi có app cần chuyển thẻ, tự đóng khi khớp. Claude không được ghi `.github/workflows` — sửa workflow thì đưa user lệnh tự chạy.
