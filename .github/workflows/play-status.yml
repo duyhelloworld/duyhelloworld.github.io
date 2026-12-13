@@ -1,0 +1,57 @@
+# Mỗi sáng 9:00 giờ VN: so trạng thái công khai trên Google Play với index.html.
+# - Phiên bản trên thẻ app đang live lệch Play → tự sửa + commit (số lấy thẳng từ Play).
+# - App mới lên Play / thẻ live mà Play 404 → mở (hoặc cập nhật) issue để người làm thẻ.
+# - Hết lệch → tự đóng issue.
+# Chạy tay: tab Actions → Play status → Run workflow.
+name: Play status
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: play-status
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: So Play với web, sửa phiên bản lệch
+        id: run
+        run: |
+          set +e
+          python3 tools/play-status.py --apply > report.txt
+          python3 tools/play-status.py --markdown > report.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat report.txt
+
+      - name: Commit phiên bản mới
+        run: |
+          if ! git diff --quiet index.html; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "chore(store): cập nhật phiên bản theo Google Play (tự động)"
+            git push
+          fi
+
+      - name: Mở / đóng issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Play status: web cần cập nhật"
+          NUM=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number')
+          if [ "${{ steps.run.outputs.code }}" != "0" ]; then
+            BODY=$(printf "Lần kiểm %s:\n\n%s\n\nChạy ở máy: \`play-check\`" "$(date -u +%F)" "$(cat report.md)")
+            if [ -n "$NUM" ]; then gh issue comment "$NUM" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "Web đã khớp Play ($(date -u +%F))."
+          fi
