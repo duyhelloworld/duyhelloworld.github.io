@@ -4,7 +4,8 @@
   - EN: "Free Android apps that make your phone prettier, more fun and easier to use. Found a bug or have an idea? Just email us."
   - VI: "Ứng dụng Android miễn phí giúp điện thoại của bạn đẹp hơn, vui hơn, tiện hơn. Gặp lỗi hay có góp ý? Cứ gửi mail cho mình."
 - Đổi câu tiêu đề web thì sửa cả mô tả này cho khớp.
-- Chưa xác nhận: ảnh tiêu đề `img/studio-header-4096.jpg` + biểu tượng trang nhà phát triển đã tải lên Play chưa.
+- User xác nhận 13/12: ảnh tiêu đề `img/studio-header-4096.jpg` + biểu tượng `img/studio-icon-512.png` đã lên Play. Trang nhà phát triển Play coi như xong (tên, icon, ảnh tiêu đề, mô tả, web).
+- Việc còn lại: Beauty Camera / Block Flash / Sound Troll / Wallrobe 1.1.0 lên production → chuyển từ "Sắp ra mắt" thành thẻ đầy đủ, lấy phiên bản từ trang Play; FitVibe/Shiba Wallet chờ user quyết; hai góp ý (ghi quảng cáo/mua trong app, link PP từng app) chờ user.
 
 ## 2026-12-13 (2) — Viết lại trang chủ cho người lạ (đã push, user duyệt)
 
