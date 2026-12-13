@@ -1,3 +1,9 @@
+## 2026-12-13 — Pull trên máy công ty, kiểm tên Play
+
+- Repo đã khớp origin/main, không có phiên con cần khôi phục, `keys-admin` ok.
+- Trang Play công khai (GoMo, DinoWar) giờ hiện **Dzuy Dev Studio** (15 lần); còn 2 chỗ "PHẠM ĐỨC DUY" (có thể là tên pháp lý/địa chỉ nhà phát triển, không phải tên hiển thị). Mục 1 của danh sách 10/12 coi như xong phần tên; biểu tượng trang nhà phát triển + trang web ở Play Console vẫn chờ user xác nhận.
+- Việc kế tiếp giữ nguyên danh sách 10/12 (ảnh tiêu đề 4096×2304 bằng Muse, Beauty Camera, v.v.).
+
 # HANDOFF — duyhelloworld.github.io (web cửa hàng Dzuy Dev Studio)
 
 ## 2026-12-11 — Xác minh Search Console cho trang nhà phát triển Play
