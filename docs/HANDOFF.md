@@ -1,3 +1,10 @@
+## 2026-12-13 (5) — Chốt phiên
+
+- Đã đẩy hết: web (trang chủ mới, `tools/play-status.py`, workflow Play status chạy thử success), Duy-Viber@5a2805f (skill `store-website` luật viết mới, bin `play-check`, `vb-sync pull` tự link bin; plugin 2.11.0).
+- Máy kia: `/duy-viber:pull` (tự link `play-check`); nếu thiếu lệnh thì `git pull` trong `~/DuyDevStore/Duy-Viber`. Workflow tự commit phiên bản → pull trước khi sửa web.
+- Chưa kiểm tay trên điện thoại thật (chỉ Chrome headless 1280 px + iframe 390 px). CSS cũ `.stats/.steps/.marquee/.hint` còn sót, chưa dọn.
+- Chờ user: hai góp ý của agent người lạ (ghi "có quảng cáo / mua trong app", link chính sách quyền riêng tư từng app); khi issue "Play status" xuất hiện (app mới lên Play) → bảo Claude chuyển thẻ.
+
 ## 2026-12-13 (4) — Tự kiểm trạng thái Play
 
 - `tools/play-status.py` + `tools/apps.json` (15 app, package id lấy từ code từng repo). Lệnh `play-check` nằm trong Duy-Viber 2.11.0 (`plugins/duy-viber/bin/play-check`); `vb-sync pull` tự link vào `~/.local/bin` trên mọi máy. Chạy 13/12: 5 live khớp, 10 app chưa công khai (404) đúng là ở "Sắp ra mắt".
