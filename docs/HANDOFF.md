@@ -1,6 +1,6 @@
 ## 2026-12-13 (4) — Tự kiểm trạng thái Play
 
-- `tools/play-status.py` + `tools/apps.json` (15 app, package id lấy từ code từng repo). Lệnh tắt `play-check` (symlink ở `~/.local/bin`, máy kia cần `ln -sf ~/DuyDevStore/duyhelloworld.github.io/tools/play-status.py ~/.local/bin/play-check`). Chạy 13/12: 5 live khớp, 10 app chưa công khai (404) đúng là ở "Sắp ra mắt".
+- `tools/play-status.py` + `tools/apps.json` (15 app, package id lấy từ code từng repo). Lệnh `play-check` nằm trong Duy-Viber 2.11.0 (`plugins/duy-viber/bin/play-check`); `vb-sync pull` tự link vào `~/.local/bin` trên mọi máy. Chạy 13/12: 5 live khớp, 10 app chưa công khai (404) đúng là ở "Sắp ra mắt".
 - Workflow `.github/workflows/play-status.yml` đã cài + chạy thử 13/12 trên GitHub: success, 15/15 khớp, không mở issue. Chạy 9:00 VN hằng ngày; tự commit khi phiên bản đổi (nhớ `git pull` trước khi sửa web), mở issue "Play status: web cần cập nhật" khi app mới lên Play.
 - User quyết 13/12: FitVibe, Shiba Wallet GIỮ trong "Sắp ra mắt".
 
