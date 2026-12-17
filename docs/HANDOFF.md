@@ -1,3 +1,10 @@
+## 2026-12-17 — Pull + kiểm Play (không sửa code)
+
+- Pull fast-forward 1 commit (workflow tự cập nhật phiên bản). Duy-Viber đã mới (5a2805f có trên máy). keys-admin ok. Không có phiên con.
+- `play-check` (chạy 3 lần liên tiếp, ổn định): 14/15 khớp. **Wallrobe lệch**: thẻ web ghi v1.0.2 (workflow tự nâng 1.0.0 → 1.0.1 ngày 14/12, → 1.0.2 ngày 15/12) nhưng trang Play công khai hiện trả v1.0.0. Chưa rõ nguyên nhân (bản bị gỡ/rollback? trang Play lệch vùng?). KHÔNG chạy `--apply` vì sẽ hạ phiên bản trên web.
+- Chờ user: kiểm Play Console xem Wallrobe production đang là bản nào, rồi quyết hạ thẻ về v1.0.0 hay giữ. Các mục chờ user cũ (ghi quảng cáo/mua trong app, link chính sách quyền riêng tư) vẫn còn.
+- Chưa kiểm tay trên điện thoại thật.
+
 ## 2026-12-13 (5) — Chốt phiên
 
 - Đã đẩy hết: web (trang chủ mới, `tools/play-status.py`, workflow Play status chạy thử success), Duy-Viber@5a2805f (skill `store-website` luật viết mới, bin `play-check`, `vb-sync pull` tự link bin; plugin 2.11.0).
